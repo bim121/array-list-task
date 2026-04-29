@@ -8,24 +8,42 @@ public class ArrayList<T> implements List<T> {
     private int capacity = 10;
     private int size = 0;
     private T[] array = (T[]) new Object[capacity];
+    private final double  MULTIPLE_SIZE = 1.5;
 
     private boolean isFilled() {
-        if (size >= capacity) {return true;}
-        return false;
+        return (size >= capacity);
     }
 
     private void indexIsCorrect(int index) {
-        if (size <= index | index < 0) throw new ArrayListIndexOutOfBoundsException("Индекс не существует");
+        if (size <= index | index < 0) {
+            throw new ArrayListIndexOutOfBoundsException("Индекс не существует");
+        }
     }
 
     private void extendArray() {
-        capacity +=  capacity / 2;
+        capacity *= MULTIPLE_SIZE;
         array = Arrays.copyOf(array, capacity);
+    }
+
+    private void shiftLeft(int index) {
+        for (int i = index; i < size; i++) {
+            array[i] = array[i + 1];
+        }
+        array[size] = null;
+    }
+
+    private void shiftRight(int index) {
+        for (int i = size; i > index; i--) {
+            array[i] = array[i - 1];
+        }
     }
 
     @Override
     public void add(T value) {
-        if (isFilled()) {extendArray();}
+        if (isFilled()) {
+            extendArray();
+        }
+
         array[size++] = value;
     }
 
@@ -34,12 +52,11 @@ public class ArrayList<T> implements List<T> {
         size += 1;
         indexIsCorrect(index);
 
-        if (isFilled()) {extendArray();}
-
-        for (int i = size; i > index; i--) {
-            array[i] = array[i - 1];
+        if (isFilled()) {
+            extendArray();
         }
 
+        shiftRight(index);
         array[index] = value;
     }
 
@@ -48,7 +65,9 @@ public class ArrayList<T> implements List<T> {
 
         for (int i = 0; i < list.size(); i++) {
 
-            if (isFilled()) {extendArray();}
+            if (isFilled()) {
+                extendArray();
+            }
 
             array[size++] = list.get(i);
         }
@@ -71,13 +90,16 @@ public class ArrayList<T> implements List<T> {
     public T remove(int index) {
         indexIsCorrect(index);
         T removedObject = get(index);
-        if (Objects.equals(removedObject, null)) return null;
 
-        if (isFilled()) {extendArray();}
-
-        for (int i = index; i < size; i++) {
-            array[i] = array[i + 1];
+        if (Objects.equals(removedObject, null)) {
+            return null;
         }
+
+        if (isFilled()) {
+            extendArray();
+        }
+
+        shiftLeft(index);
         size -= 1;
         return removedObject;
     }
@@ -85,6 +107,7 @@ public class ArrayList<T> implements List<T> {
     @Override
     public T remove(T element) {
         int i = 0;
+
         while (i < size && !Objects.equals(element,array[i])) {
             i++;
         }
@@ -93,10 +116,8 @@ public class ArrayList<T> implements List<T> {
             throw new NoSuchElementException("element is not found");
         }
 
-        for (int j = i; j < size; j++) {
-            array[j] = array[j + 1];
-        }
-        size += -1;
+        shiftLeft(i);
+        size -= 1;
         return element;
     }
 
