@@ -51,6 +51,7 @@ public class ArrayList<T> implements List<T> {
 
     @Override
     public void add(T value) {
+
         if (isFilled()) {
             extendArray();
         }
@@ -65,6 +66,7 @@ public class ArrayList<T> implements List<T> {
         if (isFilled()) {
             extendArray();
         }
+
         shiftRight(index);
 
         array[index] = value;
