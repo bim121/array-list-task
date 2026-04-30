@@ -4,7 +4,11 @@ package org.example;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     static void main() {
-        ArrayList<String> arr = new ArrayList<>();
+        ArrayList<Integer> arr = new ArrayList<>();
+        for ( int i = 0; i < 10; i++) {
+            arr.add(i);
+        }
+        System.out.println(arr.remove(4));
 
     }
 }
